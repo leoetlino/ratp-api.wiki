@@ -30,6 +30,9 @@ Get a list of all lines recorded in the database.
 
 Get a list of directions on a given line.
 
+#### Parameters
+- `line` − a line code name (example: 14)
+
 #### Response
 ```GET /api/directions/line-1```
 ```
@@ -68,6 +71,9 @@ Get a list of all stations recorded in the database.
 ## `/api/stations/line-:line`
 
 Get a list of all stations recorded in the database.
+
+#### Parameters
+- `line` − a line code name (example: 14)
 
 #### Response
 `GET /api/stations/line-1`
@@ -135,6 +141,9 @@ Same format as the `/api/issues` route.
 
 Get a list of all issues concerning a given line.
 
+#### Parameters
+- `line` − a line code name (example: 14)
+
 #### Response
 `GET /api/issues/line-1`
 
@@ -148,6 +157,11 @@ Get a list of next stop times on a given line, on a given direction and at a giv
 
 The application will perform a sanity check on values returned by the remote API.
 If there are any issues, the request will fail and a 500 error will be returned.
+
+#### Parameters
+- `line` − a line code name (example: 14)
+- `direction` − a direction name, separated by hyphens or underscores (example: saint-lazare or saint_lazare)
+- `station` − a station name, separated by hyphens or underscores (example: gare-d-austerlitz or gare_d_austerlitz)
 
 #### Response
 `GET /api/next-stops/line-14/saint-lazare/olympiades`
