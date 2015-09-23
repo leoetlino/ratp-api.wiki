@@ -137,6 +137,7 @@ Get a list of all issues concerning a given line.
 
 #### Response
 `GET /api/issues/line-1`
+
 Same format as the `/api/issues` route.
 
 ---
@@ -150,6 +151,7 @@ If there are any issues, the request will fail and a 500 error will be returned.
 
 #### Response
 `GET /api/next-stops/line-14/saint-lazare/olympiades`
+
 (to get next trains' stop times on line 14 at station _Olympiades_ towards station _Saint-Lazare_)
 
 ```
