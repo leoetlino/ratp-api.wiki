@@ -24,6 +24,13 @@ Get a list of all lines recorded in the database.
 ]
 ```
 
+## `/api/lines/:line`
+
+Get details for a line from Navitia.
+
+#### Parameters
+- `line` − a line code name (example: 14)
+
 ---
 
 ## `/api/directions/line-:line`
@@ -50,6 +57,13 @@ Get a list of directions on a given line.
 ]
 ```
 
+## `/api/routes/line-:line`
+
+Get a list of routes on a given line from Navitia.
+
+#### Parameters
+- `line` − a line code name (example: 14)
+
 ---
 
 ## `/api/stations`
@@ -70,7 +84,7 @@ Get a list of all stations recorded in the database.
 
 ## `/api/stations/line-:line`
 
-Get a list of all stations recorded in the database.
+Get a list of all stations on a line recorded in the database.
 
 #### Parameters
 - `line` − a line code name (example: 14)
@@ -92,6 +106,14 @@ Get a list of all stations recorded in the database.
     …
 ]
 ```
+
+## `/api/stations/line-:line/:direction`
+
+Get a list of all stations on a line from Navitia.
+
+#### Parameters
+- `line` − a line code name (example: 14)
+- `direction` − a direction name
 
 ---
 
@@ -191,5 +213,35 @@ If there are any issues, the request will fail and a 500 error will be returned.
         "rawMessage": "7 mn", 
         "waitingTime": 420
     }
+]
+```
+
+## `/api/theoretical-next-stops/line-:line/:direction/:station`
+
+Get a list of next *theoretical* stop times on a given line, on a given direction and at a given station from Navitia (which uses GTFS data from the RATP and/or STIF).
+
+#### Parameters
+- `line` − a line code name (example: 14)
+- `direction` − a direction name, separated by hyphens or underscores (example: saint-lazare or saint_lazare)
+- `station` − a station name, separated by hyphens or underscores (example: gare-d-austerlitz or gare_d_austerlitz)
+
+#### Response
+`GET /api/next-theoretical-stops/line-14/olympiades/olympiades`
+
+(to get next trains' stop times on line 14 at station _Olympiades_ towards station _Olympiades_)
+
+```
+[
+    {
+        "destination": "Olympiades",
+        "nextStopTime": "2015-11-30T18:06:00+01:00",
+        "vehicleJourney": "vehicle_journey:OIF100110014:14:42363"
+    },
+    {
+        "destination": "Olympiades",
+        "nextStopTime": "2015-11-30T18:08:00+01:00",
+        "vehicleJourney": "vehicle_journey:OIF100110014:14:42948"
+    },
+    …
 ]
 ```
